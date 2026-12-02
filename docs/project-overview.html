@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QueryMind: Project Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #0a0a0a; --paper: #fbfaf8; --muted: #6b6b6b; --soft: #8f8f8f; --line: #e7e4df;
+    --signal: #ff6b2c; --signal-wash: #fff1ea; --panel: #f3f1ed; --good: #0f9d6e; --bad: #d64545;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); background: var(--paper); font-size: 10pt; line-height: 1.55; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); }
+  .page:last-child { page-break-after: auto; }
+  .mono { font-family: "DM Mono", monospace; }
+  .serif { font-family: "Fraunces", serif; font-style: italic; font-weight: 400; }
+  .kicker { font-family: "DM Mono", monospace; font-size: 7.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  .kicker b { color: var(--signal); font-weight: 500; }
+  h1 { font-size: 40pt; line-height: 1.02; letter-spacing: -.03em; font-weight: 500; }
+  h2 { font-size: 21pt; line-height: 1.12; letter-spacing: -.02em; font-weight: 500; margin: 6pt 0 10pt; }
+  h3 { font-size: 11pt; font-weight: 600; letter-spacing: -.01em; margin-bottom: 3pt; }
+  p { color: #2d2d2d; }
+  p + p { margin-top: 6pt; }
+  .lead { font-size: 11.5pt; line-height: 1.55; color: #333; }
+  .accent { color: var(--signal); }
+  .folio { position: absolute; bottom: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-family: "DM Mono", monospace; font-size: 7pt; color: var(--soft); letter-spacing: .08em; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; }
+  .card { border: 1px solid var(--line); border-radius: 8pt; padding: 10pt 12pt; background: #fff; }
+  .card p { font-size: 9pt; color: #444; }
+  .shot { border-radius: 8pt; overflow: hidden; border: 1px solid #1f1f1f; background: #0a0a0a; box-shadow: 0 8pt 24pt -10pt rgba(0,0,0,.35); }
+  .shot img { display: block; width: 100%; }
+  .cap { font-family: "DM Mono", monospace; font-size: 7pt; color: var(--soft); margin-top: 5pt; letter-spacing: .04em; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th { text-align: left; font-family: "DM Mono", monospace; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); font-weight: 500; padding: 5pt 6pt; border-bottom: 1px solid var(--ink); }
+  td { padding: 5.5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num, th.num { text-align: right; font-family: "DM Mono", monospace; }
+  pre { font-family: "DM Mono", monospace; font-size: 7.6pt; line-height: 1.6; background: #0f0f0f; color: #d4d4d4; padding: 10pt 12pt; border-radius: 7pt; white-space: pre; overflow: hidden; }
+  pre .k { color: #ff8f5a; } pre .s { color: #6ee7b7; } pre .c { color: #6b6b6b; }
+  .stat { border-top: 1.5pt solid var(--ink); padding-top: 6pt; }
+  .stat .v { font-family: "DM Mono", monospace; font-size: 20pt; letter-spacing: -.02em; line-height: 1.1; }
+  .stat .l { font-size: 8pt; color: var(--muted); margin-top: 2pt; }
+  .pill { display: inline-block; font-family: "DM Mono", monospace; font-size: 7pt; padding: 1.5pt 6pt; border-radius: 99pt; border: 1px solid var(--line); background: #fff; color: #444; margin: 0 3pt 4pt 0; }
+  .num-list { counter-reset: n; list-style: none; }
+  .num-list li { counter-increment: n; position: relative; padding-left: 22pt; margin-bottom: 6pt; font-size: 9.3pt; color: #333; }
+  .num-list li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 0.5pt; font-family: "DM Mono", monospace; font-size: 7.5pt; color: var(--signal); }
+  .bar { height: 7pt; background: var(--panel); border-radius: 4pt; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--signal); border-radius: 4pt; }
+  .note { border-left: 2pt solid var(--signal); background: var(--signal-wash); padding: 8pt 11pt; border-radius: 0 6pt 6pt 0; font-size: 9pt; color: #3a2a22; }
+
+  /* cover */
+  .cover { background: #0a0a0a; color: #ededed; padding: 0; }
+  .cover .inner { padding: 20mm 18mm 0; position: relative; z-index: 2; }
+  .cover .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000, transparent); }
+  .cover .glow { position: absolute; top: -120mm; left: 20mm; width: 170mm; height: 220mm; background: radial-gradient(closest-side, rgba(255,107,44,.22), transparent); }
+  .cover h1 { color: #f5f5f5; font-size: 46pt; margin-top: 18mm; }
+  .cover .lead { color: #a3a3a3; max-width: 145mm; margin-top: 9pt; }
+  .cover .stat { border-color: #3a3a3a; }
+  .cover .stat .l { color: #8a8a8a; }
+  .cover .stat .v { color: #f5f5f5; }
+  .cover .shot-wrap { position: absolute; left: 18mm; right: 18mm; top: 150mm; z-index: 2; }
+  .cover .shot { border-color: #2a2a2a; box-shadow: 0 0 80pt -10pt rgba(255,107,44,.35); }
+  .logo { font-family: "DM Mono", monospace; font-size: 12pt; }
+  .logo .m { color: var(--signal); }
+  .logo .cur { display: inline-block; width: .5em; height: 1em; background: var(--signal); vertical-align: -2pt; margin-left: 1pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="grid-bg"></div><div class="glow"></div>
+  <div class="inner">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="logo">query<span class="m">mind</span><span class="cur"></span></span>
+      <span class="kicker" style="color:#777">Project overview · Full-stack · SQL · AI</span>
+    </div>
+    <h1>An AI data analyst<br>that shows its <span class="serif accent" style="font-size:52pt">SQL.</span></h1>
+    <p class="lead">Upload a CSV or Excel file. QueryMind turns it into a real PostgreSQL table, profiles it, surfaces insights automatically, and answers plain-English questions, with the exact query behind every number.</p>
+    <div class="grid3" style="grid-template-columns:repeat(4,1fr);margin-top:14mm;gap:14pt">
+      <div class="stat"><div class="v">96%</div><div class="l">execution accuracy on a 25-question text-to-SQL benchmark</div></div>
+      <div class="stat"><div class="v">4</div><div class="l">independent layers keeping every query read-only</div></div>
+      <div class="stat"><div class="v">~3s</div><div class="l">to profile a 3,191-row file and compute 9 insights in SQL</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">pluggable LLM providers (Gemini, Claude, Groq)</div></div>
+    </div>
+  </div>
+  <div class="shot-wrap"><div class="shot"><img src="screenshots/04_insights.jpg"></div></div>
+</section>
+
+<!-- ============ 2. WHAT IT DOES ============ -->
+<section class="page">
+  <span class="kicker"><b>01</b> &nbsp;What it does</span>
+  <h2>From a spreadsheet to answers <span class="serif">in four steps</span></h2>
+  <p class="lead" style="max-width:150mm">Most "chat with your data" tools hand a spreadsheet to a language model and hope the numbers it returns are right. QueryMind is built on the opposite principle: <b>numbers come from SQL, words come from the model.</b> Every figure is computed by a query that the user can open, edit and re-run.</p>
+
+  <div class="grid2" style="margin-top:14pt">
+    <div class="card"><span class="kicker"><b>01</b> Ingest</span><h3 style="margin-top:4pt">Spreadsheet → typed SQL table</h3><p>Column types (integers, decimals, currency like "$1,200.50", dates, booleans) are inferred with pandas. Codes with leading zeros stay text. The file is bulk-loaded with PostgreSQL <span class="mono">COPY</span> into a schema owned by the user.</p></div>
+    <div class="card"><span class="kicker"><b>02</b> Profile</span><h3 style="margin-top:4pt">Every column, measured in SQL</h3><p>One aggregate pass computes counts, nulls, distinct values, min/max, mean, standard deviation and quartiles for every column. Batched <span class="mono">UNION ALL</span> queries add top values and 10-bin histograms.</p></div>
+    <div class="card"><span class="kicker"><b>03</b> Insights</span><h3 style="margin-top:4pt">Findings without being asked</h3><p>Trends over time, category breakdowns, rates by segment, spreads, correlations, extreme values and data-quality issues are computed on upload. The model writes only a short executive summary of numbers it is given.</p></div>
+    <div class="card"><span class="kicker"><b>04</b> Ask</span><h3 style="margin-top:4pt">Plain English → safe SQL → chart</h3><p>Questions become SQL grounded in the schema and column statistics. The SQL is validated, run read-only, and returned as a chart, a table and a one-line answer. Follow-ups like "now only for Mumbai" keep context.</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:14pt;align-items:start">
+    <div><div class="shot"><img src="screenshots/06_sql.jpg"></div><div class="cap">SQL editor · results with chart toggle, CSV export and schema sidebar</div></div>
+    <div><div class="shot"><img src="screenshots/05_profile.jpg"></div><div class="cap">Column profile · types, roles, quartiles, histograms, top values</div></div>
+  </div>
+  <div class="folio"><span>QUERYMIND · PROJECT OVERVIEW</span><span>02</span></div>
+</section>
+
+<!-- ============ 3. ARCHITECTURE ============ -->
+<section class="page">
+  <span class="kicker"><b>02</b> &nbsp;Architecture</span>
+  <h2>Three tiers, <span class="serif">one rule:</span> the database does the math</h2>
+
+  <svg viewBox="0 0 520 250" style="width:100%;margin:6pt 0 4pt" font-family="Inter, sans-serif">
+    <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0a0a0a"/></marker></defs>
+    <!-- frontend -->
+    <rect x="1" y="1" width="518" height="44" rx="7" fill="#fff" stroke="#e7e4df"/>
+    <text x="14" y="19" font-size="9" font-weight="600">Next.js 16 · React 19 · Tailwind · Aceternity UI · Recharts</text>
+    <text x="14" y="34" font-size="7.5" fill="#6b6b6b" font-family="DM Mono">upload · insights · ask · sql editor · profile · data · history</text>
+    <line x1="260" y1="46" x2="260" y2="64" stroke="#0a0a0a" marker-end="url(#a)"/>
+    <text x="268" y="58" font-size="7" fill="#8f8f8f" font-family="DM Mono">REST + JWT</text>
+    <!-- backend -->
+    <rect x="1" y="66" width="518" height="112" rx="7" fill="#0f0f0f"/>
+    <text x="14" y="84" font-size="9" font-weight="600" fill="#f5f5f5">FastAPI service</text>
+    <g font-size="7.5" font-family="DM Mono">
+      <rect x="14" y="93" width="118" height="34" rx="5" fill="#1a1a1a" stroke="#2c2c2c"/><text x="22" y="107" fill="#ff8f5a">ingestion</text><text x="22" y="119" fill="#9a9a9a">types → COPY</text>
+      <rect x="140" y="93" width="118" height="34" rx="5" fill="#1a1a1a" stroke="#2c2c2c"/><text x="148" y="107" fill="#ff8f5a">profiler + insights</text><text x="148" y="119" fill="#9a9a9a">SQL aggregates</text>
+      <rect x="266" y="93" width="118" height="34" rx="5" fill="#1a1a1a" stroke="#2c2c2c"/><text x="274" y="107" fill="#ff8f5a">nl2sql</text><text x="274" y="119" fill="#9a9a9a">ground → generate</text>
+      <rect x="392" y="93" width="114" height="34" rx="5" fill="#1a1a1a" stroke="#2c2c2c"/><text x="400" y="107" fill="#ff8f5a">llm</text><text x="400" y="119" fill="#9a9a9a">gemini|claude|groq</text>
+      <rect x="140" y="135" width="118" height="34" rx="5" fill="#1a1a1a" stroke="#ff6b2c"/><text x="148" y="149" fill="#ff8f5a">sql_guard</text><text x="148" y="161" fill="#9a9a9a">AST validation</text>
+      <rect x="266" y="135" width="118" height="34" rx="5" fill="#1a1a1a" stroke="#ff6b2c"/><text x="274" y="149" fill="#ff8f5a">executor</text><text x="274" y="161" fill="#9a9a9a">READ ONLY txn</text>
+      <path d="M325 127 L325 133" stroke="#777" marker-end="url(#a)"/>
+      <path d="M258 152 L264 152" stroke="#777"/>
+      <text x="392" y="149" fill="#9a9a9a">error → retry</text><text x="392" y="161" fill="#9a9a9a">(self-correction)</text>
+    </g>
+    <line x1="260" y1="179" x2="260" y2="197" stroke="#0a0a0a" marker-end="url(#a)"/>
+    <!-- db -->
+    <rect x="1" y="199" width="518" height="50" rx="7" fill="#fff" stroke="#e7e4df"/>
+    <text x="14" y="217" font-size="9" font-weight="600">PostgreSQL (Neon)</text>
+    <text x="14" y="233" font-size="7.5" fill="#6b6b6b" font-family="DM Mono">public: users · datasets (JSONB profile + insights) · query_logs</text>
+    <text x="14" y="244" font-size="7.5" fill="#6b6b6b" font-family="DM Mono">u{user_id}: one table per uploaded file, isolated per user</text>
+  </svg>
+
+  <div class="grid2" style="margin-top:8pt;gap:16pt">
+    <div>
+      <h3>Lifecycle of a question</h3>
+      <ol class="num-list" style="margin-top:6pt">
+        <li><b>Ground.</b> The prompt carries the table's DDL plus statistics from the profile: distinct values, ranges, null rates and three sample rows.</li>
+        <li><b>Remember.</b> The last three successful question/SQL pairs are included, so follow-ups resolve correctly.</li>
+        <li><b>Generate.</b> The model returns JSON: <span class="mono">{sql, explanation}</span>.</li>
+        <li><b>Validate.</b> sqlglot parses the SQL into an AST, and anything other than a single SELECT on the user's own table is rejected.</li>
+        <li><b>Execute.</b> The query runs in a READ ONLY transaction with a timeout and a locked search_path.</li>
+        <li><b>Repair.</b> Any validation or database error goes back to the model (up to 3 attempts).</li>
+        <li><b>Present.</b> The result's shape picks a chart. A second, cheap call phrases a 1–2 sentence answer from the actual rows.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Design decisions</h3>
+      <table style="margin-top:4pt">
+        <tr><td style="width:38%"><b>Per-user schemas</b></td><td>Uploads become real tables under <span class="mono">u42.*</span>, which gives isolation without a database per user.</td></tr>
+        <tr><td><b>One session, many queries</b></td><td>Profiling and insights share one read-only transaction. Against a remote database this cut upload time by more than half.</td></tr>
+        <tr><td><b>Summary off the critical path</b></td><td>The LLM summary loads after the page renders, so uploads never wait on a model.</td></tr>
+        <tr><td><b>Provider-agnostic LLM</b></td><td>One interface, so switching models is a config change. Gemini and Groq use REST; Claude uses the official SDK.</td></tr>
+        <tr><td><b>Frontend is replaceable</b></td><td>All logic lives behind the REST API, which is documented by OpenAPI at <span class="mono">/docs</span>.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="folio"><span>QUERYMIND · PROJECT OVERVIEW</span><span>03</span></div>
+</section>
+
+<!-- ============ 4. SQL ENGINEERING ============ -->
+<section class="page">
+  <span class="kicker"><b>03</b> &nbsp;SQL engineering</span>
+  <h2>Insights are <span class="serif">queries,</span> not guesses</h2>
+  <p class="lead" style="max-width:155mm">Each insight is generated as SQL from the profile, run against the user's table, and shipped to the UI together with that SQL. Here is the real query behind the "revenue over time" insight. It picks a time grain from the date span and uses window functions for the period-over-period change:</p>
+<pre style="margin-top:10pt"><span class="k">WITH</span> series <span class="k">AS</span> (
+  <span class="k">SELECT</span> DATE_TRUNC(<span class="s">'month'</span>, "order_date") <span class="k">AS</span> period, SUM("revenue") <span class="k">AS</span> value
+  <span class="k">FROM</span> "ecommerce_orders"
+  <span class="k">WHERE</span> "order_date" <span class="k">IS NOT NULL</span>
+  <span class="k">GROUP BY</span> 1
+)
+<span class="k">SELECT</span> period, value,
+  ROUND(<span class="k">CAST</span>(100.0 * (value - LAG(value) <span class="k">OVER</span> (<span class="k">ORDER BY</span> period))
+        / NULLIF(LAG(value) <span class="k">OVER</span> (<span class="k">ORDER BY</span> period), 0) <span class="k">AS</span> NUMERIC), 1) <span class="k">AS</span> pct_change
+<span class="k">FROM</span> series
+<span class="k">ORDER BY</span> period</pre>
+
+  <table style="margin-top:14pt">
+    <thead><tr><th style="width:24%">Insight</th><th style="width:40%">PostgreSQL features</th><th>Example finding (sample data)</th></tr></thead>
+    <tr><td><b>Trend</b></td><td class="mono" style="font-size:8pt">DATE_TRUNC · LAG() OVER · NULLIF</td><td>Revenue +43.5% Jan 2024 → Jun 2025, peak in Nov 2024</td></tr>
+    <tr><td><b>Breakdown</b></td><td class="mono" style="font-size:8pt">SUM(SUM(x)) OVER () share-of-total</td><td>Electronics = 75.9% of revenue</td></tr>
+    <tr><td><b>Rate by segment</b></td><td class="mono" style="font-size:8pt">AVG(CASE WHEN …) · HAVING</td><td>Returns: Fashion 16.1% vs Books 2.6%</td></tr>
+    <tr><td><b>Spread</b></td><td class="mono" style="font-size:8pt">AVG GROUP BY, most contrasting segment</td><td>Average order: Electronics 42x Books</td></tr>
+    <tr><td><b>Correlation</b></td><td class="mono" style="font-size:8pt">CORR(a, b) for all measure pairs, one pass</td><td>unit price ↔ revenue, r = +0.75</td></tr>
+    <tr><td><b>Extreme values</b></td><td class="mono" style="font-size:8pt">PERCENTILE_CONT · COUNT(*) FILTER (…)</td><td>345 unit prices beyond Q3 + 3·IQR</td></tr>
+    <tr><td><b>Profile</b></td><td class="mono" style="font-size:8pt">WIDTH_BUCKET histograms · UNION ALL batching</td><td>15 columns profiled in 4 queries</td></tr>
+    <tr><td><b>Data quality</b></td><td class="mono" style="font-size:8pt">COUNT(DISTINCT *) duplicates · null rates</td><td>rating is 12.4% missing</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:14pt">
+    <div class="card"><h3>Bulk loading with COPY</h3><p>Rows stream into PostgreSQL through psycopg 3's <span class="mono">COPY … FROM STDIN</span> inside one transaction that also creates the schema and picks a free table name. That avoids thousands of INSERT round trips.</p></div>
+    <div class="card"><h3>Verified end to end</h3><p>A checker script runs all 25 hand-written gold queries and every insight query, including the exact SQL shown to users, against the database. <b>All of them run cleanly.</b></p></div>
+  </div>
+  <div class="folio"><span>QUERYMIND · PROJECT OVERVIEW</span><span>04</span></div>
+</section>
+
+<!-- ============ 5. SAFETY ============ -->
+<section class="page">
+  <span class="kicker"><b>04</b> &nbsp;Security</span>
+  <h2>Letting a model write SQL, <span class="serif">safely</span></h2>
+  <p class="lead" style="max-width:155mm">Model output is treated as untrusted input. A query has to pass four independent layers, so a single bug or a clever prompt injection still cannot modify data or reach another user's tables.</p>
+  <table style="margin-top:12pt">
+    <thead><tr><th style="width:5%">#</th><th style="width:22%">Layer</th><th>What it enforces</th></tr></thead>
+    <tr><td class="mono accent">1</td><td><b>AST validation</b></td><td>sqlglot parses the SQL rather than pattern-matching it. Allowed: exactly one SELECT / WITH / UNION. Rejected: INSERT, UPDATE, DELETE, DDL, <span class="mono">SELECT INTO</span>, <span class="mono">FOR UPDATE</span>, multiple statements.</td></tr>
+    <tr><td class="mono accent">2</td><td><b>Table &amp; function allow-list</b></td><td>Only the dataset's own table (and the query's CTEs). Other schemas and system catalogs are rejected, and so are <span class="mono">pg_*</span>, <span class="mono">dblink</span>, <span class="mono">pg_sleep</span> and file-reading functions.</td></tr>
+    <tr><td class="mono accent">3</td><td><b>Read-only transaction</b></td><td>Every query runs inside <span class="mono">SET TRANSACTION READ ONLY</span> with a statement timeout. <span class="mono">SET LOCAL</span> scopes the settings to that transaction, so nothing leaks through the connection pooler.</td></tr>
+    <tr><td class="mono accent">4</td><td><b>Schema isolation</b></td><td>search_path is locked to the user's own schema, and each user's uploads live in a separate PostgreSQL schema.</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:14pt;align-items:start">
+    <div><div class="shot"><img src="screenshots/07_guard.jpg"></div><div class="cap">A DELETE typed into the editor is stopped by layer 1</div></div>
+    <div>
+      <h3>Tested attack cases</h3>
+      <p style="font-size:9pt;margin-bottom:6pt">25 automated tests (pytest) cover the guard, type inference and chart selection. Among the cases that must be rejected:</p>
+      <div>
+        <span class="pill">DROP TABLE sales</span><span class="pill">DELETE FROM sales</span><span class="pill">SELECT 1; DROP TABLE sales</span>
+        <span class="pill">SELECT * INTO copy FROM sales</span><span class="pill">SELECT * FROM public.users</span><span class="pill">SELECT * FROM u2.sales</span>
+        <span class="pill">pg_catalog.pg_user</span><span class="pill">pg_sleep(10)</span><span class="pill">pg_read_file('/etc/passwd')</span><span class="pill">… FOR UPDATE</span>
+      </div>
+      <p style="font-size:9pt;margin-top:8pt">Authentication uses bcrypt password hashes and signed JWTs. API keys and the database URL live only in an untracked <span class="mono">.env</span> file.</p>
+    </div>
+  </div>
+  <div class="folio"><span>QUERYMIND · PROJECT OVERVIEW</span><span>05</span></div>
+</section>
+
+<!-- ============ 6. EVALUATION ============ -->
+<section class="page">
+  <span class="kicker"><b>05</b> &nbsp;Evaluation</span>
+  <h2>Measured, <span class="serif">not assumed</span></h2>
+  <p class="lead" style="max-width:155mm">A 25-question benchmark (6 easy, 10 medium, 9 hard) runs against a generated e-commerce dataset of 3,191 orders. Every question has hand-written gold SQL. The metric is <b>execution accuracy</b>: both queries run and their <i>results</i> are compared, not their text. Ordering only counts when the gold query is ordered, and extra columns are allowed.</p>
+
+  <table style="margin-top:12pt">
+    <thead><tr><th>Run (gemini-3.5-flash-lite)</th><th class="num">Easy</th><th class="num">Medium</th><th class="num">Hard</th><th class="num">Overall</th><th style="width:26%"></th></tr></thead>
+    <tr><td>Baseline pipeline</td><td class="num">5/6</td><td class="num">10/10</td><td class="num">5/9</td><td class="num"><b>80%</b></td><td><div class="bar"><span style="width:80%;background:#bdbdbd"></span></div></td></tr>
+    <tr><td>Improved: prompt rules + fairer date grading</td><td class="num">6/6</td><td class="num">10/10</td><td class="num">8/9</td><td class="num"><b>96%</b></td><td><div class="bar"><span style="width:96%"></span></div></td></tr>
+    <tr><td>Ablation: improved, self-correction off</td><td class="num">6/6</td><td class="num">10/10</td><td class="num">8/9</td><td class="num"><b>96%</b></td><td><div class="bar"><span style="width:96%;background:#ffb08a"></span></div></td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:16pt;gap:16pt">
+    <div>
+      <h3>What the failures taught</h3>
+      <table style="margin-top:4pt;font-size:8.5pt">
+        <tr><td style="width:30%"><b>"How many customers…"</b></td><td>The model listed the customers instead of counting them. A prompt rule fixed it.</td></tr>
+        <tr><td><b>"Which method is most used?"</b></td><td>It returned the whole ranking. The fix is to return only the winning row.</td></tr>
+        <tr><td><b>Months as '2024-01'</b></td><td>Correct answers were marked wrong because of the date format. The grader now treats YYYY-MM as a month.</td></tr>
+        <tr><td><b>MoM change for January</b></td><td>Still failing: the model filtered to 2025 before computing LAG, so it lost December 2024. A genuine reasoning error.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Self-correction in practice</h3>
+      <p style="font-size:9pt">In both full-pipeline runs, "for each category, list the top 2 cities by revenue" (a window function inside a subquery) failed on the first attempt and was repaired using the database's error message. In the ablation run the model happened to get it right first time, so on this benchmark self-correction made <b>no measurable difference</b>: run-to-run variation of about one question is larger than the effect. It matters most on harder, multi-table questions, which this benchmark doesn't cover yet.</p>
+      <div class="note" style="margin-top:10pt"><b>Honest caveat.</b> The prompt rules were written after seeing failures on these same 25 questions, so the 96% is an optimistic, in-sample figure. A held-out question set is the next step before quoting it as general accuracy.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:16pt" class="grid3">
+    <div class="stat"><div class="v">25/25</div><div class="l">gold queries execute cleanly, plus every insight query</div></div>
+    <div class="stat"><div class="v">25</div><div class="l">automated backend tests (guard, inference, charts)</div></div>
+    <div class="stat"><div class="v">0</div><div class="l">TypeScript or lint errors in the frontend build</div></div>
+  </div>
+  <div class="folio"><span>QUERYMIND · PROJECT OVERVIEW</span><span>06</span></div>
+</section>
+
+<!-- ============ 7. PRODUCT + STACK ============ -->
+<section class="page">
+  <span class="kicker"><b>06</b> &nbsp;Product &amp; stack</span>
+  <h2>Built to be <span class="serif">used,</span> not just demoed</h2>
+  <div class="grid2" style="align-items:start;margin-top:4pt">
+    <div><div class="shot"><img src="screenshots/09_ask_answer.jpg"></div><div class="cap">Ask: answer, chart, SQL and feedback in one panel</div></div>
+    <div><div class="shot"><img src="screenshots/01_landing.jpg"></div><div class="cap">Landing page: Aceternity UI, light + dark themes, Inter / Fraunces / DM Mono</div></div>
+    <div><div class="shot"><img src="screenshots/03_dashboard.jpg"></div><div class="cap">Workspace: drag-and-drop upload, live service status</div></div>
+    <div><div class="shot"><img src="screenshots/10_history.jpg"></div><div class="cap">History: every query logged with status, latency and feedback</div></div>
+  </div>
+
+  <div class="grid3" style="margin-top:14pt;gap:12pt">
+    <div><h3>Frontend</h3><p style="font-size:8.8pt">Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Aceternity UI + Motion, Recharts. Light/dark themes from design tokens.</p></div>
+    <div><h3>Backend</h3><p style="font-size:8.8pt">FastAPI, SQLAlchemy 2, psycopg 3, pandas, sqlglot, PyJWT + bcrypt, pytest.</p></div>
+    <div><h3>Data &amp; AI</h3><p style="font-size:8.8pt">PostgreSQL on Neon (per-user schemas, JSONB), with Gemini / Claude / Groq behind one interface.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:12pt;gap:16pt">
+    <div><h3>Engineering challenges solved</h3>
+      <ul style="font-size:8.8pt;color:#333;padding-left:12pt;margin-top:3pt">
+        <li>Upload time cut from 32s to 9–12s by batching analytics into one read-only session.</li>
+        <li>Free-tier LLM limits (20 requests/day per model, 503s): added backoff, daily-quota detection and a lighter model.</li>
+        <li>A SQL comment that silently swallowed a comma: caught by a checker that runs every generated query.</li>
+      </ul></div>
+    <div><h3>Next steps</h3>
+      <ul style="font-size:8.8pt;color:#333;padding-left:12pt;margin-top:3pt">
+        <li>A held-out benchmark set and a provider comparison (Gemini vs Claude vs Groq).</li>
+        <li>Schema retrieval with pgvector for multi-table databases.</li>
+        <li>Pinned dashboards and shareable report links, plus a Docker + CI deploy.</li>
+      </ul></div>
+  </div>
+  <div class="folio"><span>QUERYMIND · PROJECT OVERVIEW</span><span>07</span></div>
+</section>
+
+</body>
+</html>

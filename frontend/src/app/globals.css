@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * QueryMind design tokens. Two themes share one vocabulary:
+ *   page < surface < raised   (backgrounds, back to front)
+ *   fg > fg-muted > fg-faint  (text, strong to quiet)
+ *   line                      (hairlines), signal (the one accent)
+ * Light = warm paper with white cards; dark = near-black with charcoal cards.
+ */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-on-signal: var(--on-signal);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-dm-mono);
+  --font-hand: var(--font-caveat);
+
+  /* shadcn compatibility */
+  --color-background: var(--page);
+  --color-foreground: var(--fg);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--signal);
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--fg-faint);
+  --color-primary: var(--signal);
+  --color-primary-foreground: var(--on-signal);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--fg);
+  --color-secondary: var(--raised);
+  --color-secondary-foreground: var(--fg);
+  --color-accent: var(--raised);
+  --color-accent-foreground: var(--fg);
+  --color-destructive: #dc2626;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --page: #f3f1ec;
+  --surface: #ffffff;
+  --raised: #f6f6f4;
+  --fg: #0f0f0f;
+  --fg-muted: #313336;
+  --fg-faint: #6f7378;
+  --line: #e3e1dc;
+  --signal: #fa6800;
+  --signal-soft: #ff8a3d;
+  --on-signal: #ffffff;
+  --grid-line: rgb(15 15 15 / 0.06);
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #050505;
+  --surface: #101010;
+  --raised: #171717;
+  --fg: #f4f4f5;
+  --fg-muted: #c8cacd;
+  --fg-faint: #6b6f74;
+  --line: #262626;
+  --signal: #ff7a2f;
+  --signal-soft: #ff9a5c;
+  --on-signal: #0a0a0a;
+  --grid-line: rgb(255 255 255 / 0.045);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-line outline-signal/50;
+  }
+  body {
+    @apply bg-page text-fg font-sans;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--signal) 35%, transparent);
+  }
+}
+
+/* Faint engineering grid used behind auth / sections. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+
+/* Recharts tooltip follows the theme */
+.recharts-default-tooltip {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.25);
+}
+.recharts-tooltip-label {
+  color: var(--fg-faint) !important;
+}
+.recharts-tooltip-item {
+  color: var(--fg) !important;
+}
+.recharts-legend-item-text {
+  color: var(--fg-muted) !important;
+}
